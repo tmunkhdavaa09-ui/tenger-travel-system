@@ -29,6 +29,30 @@ python create_admin.py
   - `SUPABASE_ANON_KEY`: `sb_publishable_...` түлхүүр
   - `SUPABASE_SECRET_KEY`: `sb_secret_...` түлхүүр
   - `OPENAI_API_KEY`
+  - `CHIMEGE_TOKEN`: яриаг текст болгох микрофоны үйлчилгээнд шаардлагатай (сонголтоор)
+
+### Fly.io дээр байршуулах
+
+Fly.io нь төслийн `Dockerfile`-оор серверийн image-ийг өөрөө бүтээнэ.
+
+- **Build Command:** тусад нь бичихгүй; `Dockerfile`-ийн `FROM` болон `COPY` мөрүүд image-ийг бэлдэнэ.
+- **Start Command:** `python server.py` (`Dockerfile`-ийн `CMD` мөр).
+- Fly.io-ийн `PORT`-ыг сервер автоматаар ашиглаж, `0.0.0.0` дээр бүх хаягаас хүсэлт хүлээн авна.
+
+Эхний удаа Fly.io CLI суулгаж, `fly auth login` гэж нэвтэрсний дараа төслийн хавтсанд:
+
+```sh
+fly launch --no-deploy
+```
+
+Асуултад хариулж аппын нэр болон бүсээ сонгоно. `fly launch`-ийн үүсгэсэн `fly.toml` файлыг хадгалсны дараа нууцуудыг Fly.io-д аюулгүйгээр тохируулна:
+
+```sh
+fly secrets set SUPABASE_URL="..." SUPABASE_ANON_KEY="..." SUPABASE_SECRET_KEY="..." OPENAI_API_KEY="..." CHIMEGE_TOKEN="..."
+fly deploy
+```
+
+Нууц утгуудыг `fly secrets set`-ийн `...` хэсэгт өөрийн түлхүүрээр солино; GitHub-д түлхүүр оруулахгүй. Микрофон ашиглахгүй бол `CHIMEGE_TOKEN`-ыг орхиж болно.
 
 ## Анх удаа тохируулах
 
